@@ -1353,48 +1353,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         toast.classList.remove('flex');
       }, 3200);
     }
-
-    // 3. Obtenir el codi complet de la pàgina
-    function getFullHtmlCode() {
-      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    }
-
-    // 4. Copiar codi HTML al porta-retalls (compatible amb iframes)
-    document.getElementById('copy-html-btn').addEventListener('click', () => {
-      try {
-        const htmlCode = getFullHtmlCode();
-        const textArea = document.createElement('textarea');
-        textArea.value = htmlCode;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        showToast('Codi HTML copiat! Ja el pots apegar al teu GitHub.');
-      } catch (err) {
-        showToast('No s\'ha pogut copiar automàticament. Prova a descarregar el fitxer.');
-      }
     });
 
-    // 5. Descarregar el fitxer index.html llest per a GitHub Pages
-    document.getElementById('download-html-btn').addEventListener('click', () => {
-      try {
-        const htmlCode = getFullHtmlCode();
-        const blob = new Blob([htmlCode], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Fitxer index.html descarregat correctament!');
-      } catch (err) {
-        showToast('Error en generar la descàrrega.');
-      }
-    });
   </script>
 
 </body></html>
