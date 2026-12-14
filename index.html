@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ester | Reinventant-me entre codi, fils i servidors</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome per a icones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            accent: {
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Barra de navegació superior -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#inici" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-emerald-600 flex items-center justify-center text-slate-950 font-bold font-mono text-lg shadow-lg shadow-brand-500/20 group-hover:scale-105 transition">
+          E_
+        </span>
+        <span class="font-bold text-lg tracking-tight text-white">Ester<span class="text-brand-500">.smx</span></span>
+      </a>
+
+      <!-- Menú escriptori -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#qui-soc" class="hover:text-brand-400 transition">Qui sóc</a>
+        <a href="#reinvencio" class="hover:text-brand-400 transition">Trajectòria</a>
+        <a href="#familia-aficions" class="hover:text-brand-400 transition">Vida i Aficions</a>
+        <a href="#llum-ombra" class="hover:text-brand-400 transition">Tal com sóc</a>
+        <a href="#aportacio" class="hover:text-brand-400 transition">Què aporte al món</a>
+      </nav>
+
+      <!-- Botó mòbil -->
+      <button id="menu-btn" aria-label="Obrir menú" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:text-brand-400">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Menú desplegable mòbil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-2">
+      <a href="#qui-soc" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Qui sóc</a>
+      <a href="#reinvencio" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Trajectòria i SMX</a>
+      <a href="#familia-aficions" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Família i Aficions</a>
+      <a href="#llum-ombra" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Virtuts i Defectes</a>
+      <a href="#aportacio" class="block px-3 py-2.5 rounded-lg hover:bg-slate-800 text-slate-200">Què aporte al món</a>
+    </div>
+  </header>
+
+  <!-- Secció Hero / Portada -->
+  <section id="inici" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+    <!-- Fons decoratiu -->
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute top-20 left-1/4 w-72 h-72 bg-brand-500/15 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-brand-400">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            L'Olleria · 46 anys · 1r de SMX a Ontinyent
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            De l'agulla i la sala a <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-emerald-300">revifar servidors i codi.</span>
+          </h1>
+
+          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Sóc <strong class="text-white">Ester</strong>. No sóc cap superheroína, simplement una dona amb els peus a terra que ha decidit tornar a estudiar als quaranta-sis anys, demostrant que mai és tard per canviar de rumb i construir el teu propi camí.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#reinvencio" class="px-6 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-slate-950 font-semibold transition shadow-lg shadow-brand-500/20 flex items-center gap-2">
+              <i class="fa-solid fa-compass"></i> Coneix la meua història
+            </a>
+            <a href="#github-tools" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition flex items-center gap-2">
+              <i class="fa-brands fa-github"></i> Codi per a GitHub Pages
+            </a>
+          </div>
+        </div>
+
+        <!-- Targeta visual estil Terminal / Perfil -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">ester@oll-smx:~</span>
+            </div>
+            <div class="p-6 font-mono text-sm space-y-3 text-slate-300">
+              <p><span class="text-brand-400">$</span> whoami</p>
+              <p class="text-white pl-3">Ester · Mare, germana, modista, hostalera i futura tècnica informàtica.</p>
+
+              <p><span class="text-brand-400">$</span> cat estat_actual.txt</p>
+              <ul class="pl-3 space-y-1 text-slate-300">
+                <li><span class="text-amber-400">→</span> Estudiant 1r SMX (Ontinyent)</li>
+                <li><span class="text-amber-400">→</span> Certificat Professionalitat SMR</li>
+                <li><span class="text-amber-400">→</span> Taller d'arranjaments a casa</li>
+                <li><span class="text-amber-400">→</span> 3 estudiants sota el mateix sostre</li>
+              </ul>
+
+              <p><span class="text-brand-400">$</span> ./mantenir_ritme.sh</p>
+              <p class="text-emerald-400 pl-3">[OK] Resiliència activada. Mai es deixa d'aprendre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secció Qui sóc & Per què estudie SMX -->
+  <section id="qui-soc" class="py-20 bg-slate-900/50 border-y border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">01 // Qui sóc i per què SMX</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Una ment inquieta que necessita entendre com funcionen les coses</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="p-7 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 text-brand-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-user-astronaut"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white">La meua essència</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Visc a <strong class="text-white">L'Olleria</strong> i tinc quaranta-sis anys. Si mire arrere, em costa resumir la meua vida sense pensar en tots els girs que he anat fent sobre la marxa. Sóc una persona pràctica, resolutiva i molt curiosa: quan una cosa m'interessa, no em conforme amb saber-ne el bàsic; vull obrir-la, mirar-la per dins i entendre-la de veritat.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            La meua generació va passar per l'EGB i va conéixer l'ESO, però l'aprenentatge real per a mi ha sigut la vida mateixa i el treball constant.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white">Per què estudie SMX?</h3>
+          <p class="text-slate-300 leading-relaxed">
+            Després de molts anys en altres sectors, vaig decidir fer un canvi valent. Primer em vaig traure el <strong class="text-white">Certificat de Professionalitat de Sistemes Microinformàtics i Xarxes</strong>, i em va enganxar tant que ara estic cursant <strong class="text-white">1r del Grau Mitjà de SMX a Ontinyent</strong>.
+          </p>
+          <p class="text-slate-300 leading-relaxed">
+            El meu objectiu és clar: obrir-me camí professionalment en el sector informàtic, preparar-me oposicions o dedicar-me a la formació, demostrant que l'experiència vital i les ganes d'aprendre són la millor combinació.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secció Trajectòria / Reinvenció -->
+  <section id="reinvencio" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">02 // Camí de reinvenció</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tres mons que semblen diferents, però tenen la mateixa base</h2>
+        <p class="text-slate-400 mt-3">Organització, precisió mil·limètrica i capacitat de resoldre imprevistos sota pressió.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Etapa 1 -->
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-brand-500/50 transition flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-lg bg-slate-800 text-xs font-mono text-amber-400">Hostaleria & Sala</span>
+            <h3 class="text-xl font-bold text-white">Maître i Cap de Sala</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Em vaig formar com a maître i cap de sala a la <strong class="text-white">Universitat d'Hostaleria de Benidorm</strong>. Durant molts anys he treballat en el sector —i encara hi continue els caps de setmana i dies solts—, aprenent a gestionar equips, tractar amb el públic i mantindre el cap fred quan tot va a mil per hora.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-utensils text-amber-400"></i> Gestió, templança i tracte humà
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="p-6 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-brand-500/50 transition flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-lg bg-slate-800 text-xs font-mono text-rose-400">Artesania & Disseny</span>
+            <h3 class="text-xl font-bold text-white">Patronatge i Costura a Mida</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Tinc la meua titulació en patronatge i confecció pel <strong class="text-white">sistema Martí</strong>. Porte a casa el meu propi taller d'arranjaments i costura a mida, incloent-hi peces complexes i <strong class="text-white">vestits de Moros i Cristians</strong>, on cada costura i cada estructura han d'encaixar al mil·límetre.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-scissors text-rose-400"></i> Precisió, geometria i creativitat
+          </div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-brand-950/30 border border-brand-500/40 flex flex-col justify-between">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-lg bg-brand-500/20 text-xs font-mono text-brand-300">Present i Futur</span>
+            <h3 class="text-xl font-bold text-white">Informàtica i Xarxes (SMX)</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              El salt definitiu cap a la tecnologia. Entre viatges diaris a Ontinyent, pràctiques amb xarxes virtuals, muntatge d'equips i sistemes operatius, estic construint el meu futur com a professional de la informàtica sense por a començar de zero.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-brand-500/20 text-xs text-brand-300 flex items-center gap-2">
+            <i class="fa-solid fa-server text-brand-400"></i> Lògica, sistemes i aprenentatge continu
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secció Vida Familiar i Aficions -->
+  <section id="familia-aficions" class="py-20 bg-slate-900/50 border-y border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">03 // El meu motor i el meu temps</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">La meua família, la meua gent i el que m'apassiona</h2>
+      </div>
+
+      <!-- Bloc Familiar -->
+      <div class="p-7 sm:p-8 rounded-2xl bg-slate-900 border border-slate-800 mb-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-sm">
+              <i class="fa-solid fa-house-chimney-heart"></i> Tres estudiants sota el mateix sostre
+            </div>
+            <h3 class="text-2xl font-bold text-white">Un dia a dia intens però ple de complicitat</h3>
+            <p class="text-slate-300 leading-relaxed">
+              A casa el ritme no s'atura: som tres estudiants convivint i tirant endavant cada dia. La meua filla <strong class="text-white">Verónica</strong>, el meu germà <strong class="text-white">Esteban</strong> —al qual tinc en acolliment— i jo mateixa, acompanyats sempre pels nostres <strong class="text-white">gats</strong>.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              Entre menjar, horaris d'institut i viatges, sempre busquem estones per compartir projectes junts: des de muntar un <strong class="text-white">servidor físic a casa amb Esteban</strong> fins a col·laborar amb <strong class="text-white">Verónica en les il·lustracions dels videojocs que vaig programant</strong>, o escapar-nos a sopar fora quan podem. I quan necessite respirar, res com un bon café amb ma mare <strong class="text-white">Pilar</strong> o amb la meua amiga <strong class="text-white">Eva</strong>, que és com una germana per a mi.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <i class="fa-solid fa-palette text-2xl text-pink-400 mb-2"></i>
+              <p class="text-sm font-semibold text-white">Verónica</p>
+              <p class="text-xs text-slate-400 mt-1">Art i dibuixos per als nostres jocs</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <i class="fa-solid fa-network-wired text-2xl text-brand-400 mb-2"></i>
+              <p class="text-sm font-semibold text-white">Esteban</p>
+              <p class="text-xs text-slate-400 mt-1">Company de trastets i servidors</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <i class="fa-solid fa-mug-hot text-2xl text-amber-400 mb-2"></i>
+              <p class="text-sm font-semibold text-white">Pilar i Eva</p>
+              <p class="text-xs text-slate-400 mt-1">Cafés terapèutics i suport vital</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center">
+              <i class="fa-solid fa-cat text-2xl text-purple-400 mb-2"></i>
+              <p class="text-sm font-semibold text-white">Els Gats</p>
+              <p class="text-xs text-slate-400 mt-1">Els veritables amos de la casa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graella d'Aficions -->
+      <h3 class="text-xl font-bold text-white mb-6">Les meues aficions i passions</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-brands fa-linux text-xl"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Linux i Maquinari</h4>
+            <p class="text-sm text-slate-400 mt-1">Obrir portàtils antics, entendre què falla i donar-los una segona vida amb distribucions Linux.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-server text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Servidors i Xarxes</h4>
+            <p class="text-sm text-slate-400 mt-1">Muntar màquines reals, configurar xarxes virtuals i barallar-me amb serveis fins que tot funciona.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-gamepad text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Programació de Videojocs</h4>
+            <p class="text-sm text-slate-400 mt-1">Crear xicotets videojocs des de zero combinant lògica de programació amb l'art de la meua filla.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-crown text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Vestits de Moros i Cristians</h4>
+            <p class="text-sm text-slate-400 mt-1">Costura artesanal, patronatge i solucions estructurals per a peces espectaculars de festa.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-pen-nib text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Escriptura Creativa</h4>
+            <p class="text-sm text-slate-400 mt-1">Donar forma a històries pròpies i deixar volar la imaginació quan la jornada s'acaba.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-slate-800 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-language text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white">Estudiar Italià</h4>
+            <p class="text-sm text-slate-400 mt-1">Aprendre idiomes pel meu compte, per pur plaer cultural i per mantindre el cervell despert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secció Virtuts i Defectes Sincers -->
+  <section id="llum-ombra" class="py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">04 // Sense filtres ni postures</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Les meues virtuts i els meus defectes</h2>
+        <p class="text-slate-400 mt-3">Perquè conéixer-se de veritat implica acceptar tant el que et fa avançar com allò en què encara treballes.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Virtuts -->
+        <div class="p-7 rounded-2xl bg-slate-900 border border-emerald-500/30 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+              <i class="fa-solid fa-shield-heart text-lg"></i>
+            </span>
+            <h3 class="text-2xl font-bold text-white">El que em fa forta</h3>
+          </div>
+          <ul class="space-y-4 text-slate-300">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+              <span><strong class="text-white">No m'arrugue fàcil:</strong> Tinc resiliència de sobres per començar de zero i plantar cara als reptes sense que em tremole el pols.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+              <span><strong class="text-white">Resolutiva i pràctica:</strong> Si apareix un problema —en un ordinador, en un vestit o a casa—, busque la manera de solucionar-lo.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+              <span><strong class="text-white">Curiositat profunda:</strong> M'agrada entendre els perquès i dominar el que faig des de la base.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+              <span><strong class="text-white">Generositat i entrega:</strong> Estic sempre pendent dels meus i de qui necessita un cop de mà.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Defectes -->
+        <div class="p-7 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+              <i class="fa-solid fa-bolt text-lg"></i>
+            </span>
+            <h3 class="text-2xl font-bold text-white">El meu costat més humà</h3>
+          </div>
+          <ul class="space-y-4 text-slate-300">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+              <span><strong class="text-white">M'exigisc massa i no delegue:</strong> Vull arribar a tot sense soltar cap corda, i a vegades em deixe a mi mateixa per a l'últim lloc.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+              <span><strong class="text-white">Directa i sense filtres:</strong> Tinc poca paciència per a les coses a mitges; quan alguna cosa no quadra ho dic clar, i puc sonar seca.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+              <span><strong class="text-white">El síndrome de "tinc temps encara":</strong> Sovint acabe anant a contrarellotge i fent les coses a última hora (mentre la casa espera torn!).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-1"></i>
+              <span><strong class="text-white">Cap sempre en marxa:</strong> Em costa desconnectar del tot perquè sempre tinc alguna idea o projecte rondant.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secció Què aporte al món -->
+  <section id="aportacio" class="py-20 bg-gradient-to-b from-slate-900/80 to-slate-950 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-brand-400 font-mono text-sm uppercase tracking-wider">05 // El meu granet d'arena</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Què puc aportar al món per fer-lo un poc millor?</h2>
+        <p class="text-slate-300 mt-4 leading-relaxed">
+          No cal canviar el planeta sencer d'un dia per a l'altre; a vegades n'hi ha prou amb millorar el trosset de món que t'envolta cada dia.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-500/15 text-brand-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg">Trencar prejudicis d'edat</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Demostrar amb fets que als 46 anys es pot tornar a l'aula, estudiar tecnologia i començar una nova etapa professional amb il·lusió.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-hands-holding-circle"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg">Suport i empatia real</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Acompanyar la meua família —especialment en l'acolliment familiar— i ajudar companys de classe o veïns sempre que està a la meua mà.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-recycle"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg">Sostenibilitat pràctica</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Allargar la vida de les coses: tant reparant i adaptant roba al meu taller com recuperant ordinadors vells amb programari lliure.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-bridge"></i>
+          </div>
+          <h3 class="font-bold text-white text-lg">Unir tradició i futur</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Combinar el respecte per l'ofici artesanal i el tracte humà de tota la vida amb les eines digitals del present.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peu de pàgina -->
+  <footer class="py-8 border-t border-slate-900 text-center text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4">
+      <p>Fet amb <i class="fa-solid fa-heart text-rose-500 mx-1"></i> per <span class="text-slate-300 font-medium">Ester</span> · L'Olleria · Projecte de 1r de SMX</p>
+    </div>
+  </footer>
+
+  <!-- Notificació flotant (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-800 border border-brand-500/50 text-white text-sm shadow-2xl">
+    <i class="fa-solid fa-circle-check text-brand-400 text-lg"></i>
+    <span id="toast-msg">Acció completada!</span>
+  </div>
+
+  <!-- Lògica JavaScript -->
+  <script>
+    // 1. Control del menú mòbil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tancar menú mòbil en fer clic en un enllaç
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Funció per mostrar notificacions visuals (sense alert)
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
